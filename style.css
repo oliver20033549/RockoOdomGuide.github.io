@@ -1,0 +1,105 @@
+@import url("https://fonts.googleapis.com/css2?family=Jersey+15&display=swap");
+
+* {
+  box-sizing: border-box;
+  font-family: "Jersey 15", sans-serif;
+}
+
+h1 {
+  padding-top: 80px;
+  letter-spacing: 3px;
+  color: rgb(230, 97, 25);
+  font-size: 80px;
+  font-weight: 800;
+}
+
+h2 {
+  color: rgb(232, 106, 22);
+  color: rgb(230, 97, 25);
+  font-size: 55px;
+}
+
+a {
+  color: rgb(235, 59, 24);
+  text-decoration: none;
+  transition: 180ms ease;
+  font-size: 20px;
+}
+
+a:hover {
+  color: rgb(141, 51, 21);
+  text-decoration: underline;
+  /*transform: rotate(45);*/
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  text-align: center;
+}
+
+ul {
+  list-style: none;
+}
+
+body {
+  background: linear-gradient(rgb(255, 242, 233), rgb(255, 228, 197));
+}
+
+p,
+ul {
+  color: rgb(98, 37, 7);
+  font-size: 25px;
+}
+
+.author {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 0px;
+  border-radius: 100px;
+  height: auto;
+  filter: drop-shadow(1px 1px 10px rgba(0, 0, 0, 0.201));
+}
+
+.centeredImage {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 23px;
+  filter: drop-shadow(1px 1px 30px rgba(0, 0, 0, 0.4));
+}
+.endcenteredImage {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 23px;
+  margin-bottom: 80px;
+  filter: drop-shadow(1px 1px 30px rgba(0, 0, 0, 0.4));
+}
+
+.blur-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  pointer-events: none;
+  backdrop-filter: blur(200px);
+  -webkit-backdrop-filter: blur(100px);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgb(255, 255, 255),
+    rgba(181, 34, 34, 0)
+  );
+}
+
+.tiny {
+  font-size: 15px;
+}
+
+.conclusion {
+  padding-bottom: 80px;
+}

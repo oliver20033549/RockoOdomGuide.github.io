@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Rocko Odom Explination</title>
+    <link href="style.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <div>
+      <header>
+        <h1>Rocko's Odometry Guide For Dummies</h1>
+        <p>
+          <em
+            >this guide follows the modern odometry implimentation and the
+            <a
+              href="http://thepilons.ca/wp-content/uploads/2018/10/Tracking.pdf"
+              >pilons guide</a
+            ></em
+          >
+        </p>
+        <p>written by the dumb for the dumb.</p>
+        <img class="author" src="Author.png" alt="author" width="90" />
+      </header>
+
+      <article>
+        <header>
+          <h2>What is odometry?</h2>
+          <p>
+            <strong>Odometry</strong> in simple terms, is a way to track the
+            bot's position using math and tracking wheels
+          </p>
+          <img
+            class="centeredImage"
+            src="image01.jpg"
+            alt="a vex v5 robot"
+            width="800,"
+            height="533.2"
+          />
+          <p class="tiny">V5RC Spin Up 2023</p>
+        </header>
+
+        <header>
+          <div class = "needs">
+            <h2>What you need:</h2>
+            <ul>
+              <li>Intertial Sensor</li>
+              <li>2 Odom Pods one for X, one for Y</li>
+              <li>Odom Pod are just 1 rotation sensor and 1 omni wheel</li>
+            </ul>
+            <p>here is the basic setup:</p>
+            <img
+              class="centeredImage"
+              src="OdomPod.png"
+              alt="OdomPodImg"
+              width="302"
+              height="308"
+            />
+            <p class="tiny">an image of an odom pod</p>
+        </header>
+
+        <header>
+          <h2>All Variables</h2>
+          <ul>
+            <li>
+              sX --
+              <em>the offset between the x odometry pod and the center.</em>
+            </li>
+            <li>
+              sY --
+              <em>the offset between the y odometry pod and the center.</em>
+            </li>
+
+            <li>deltaX -- <em>the change of the x odometry distance.</em></li>
+            <li>deltaY -- <em>the change of the y odometry distance.</em></li>
+
+            <li>
+              currentX --
+              <em>the current distance travelled by the the x odometry pod</em>
+            </li>
+            <li>
+              currentY --
+              <em>the current distance travelled by the the y odometry pod</em>
+            </li>
+
+            <li>prevX -- <em>the previous position of currentX</em></li>
+            <li>prevY -- <em>the previous position of current Y</em></li>
+
+            <li>Theta -- <em>robot's heading</em></li>
+            <li>deltaTheta -- <em>the change in theta</em></li>
+            <li>prevTheta -- <em>previous theta value</em></li>
+            <li>thetaMidpoint -- <em>the midpoint of Theta</em></li>
+
+            <li>deltaXLocal -- <em>the change of the local X Position</em></li>
+            <li>deltaYLocal -- <em>the change of the local Y Position</em></li>
+            <li>deltaXGlobal -- <em>the change of global X Position</em></li>
+            <li>deltaYGlobal -- <em>the change of global Y Position</em></li>
+
+            <li>XPosition -- <em>the X Position of the bot</em></li>
+            <li>YPosition -- <em>the Y Position of the bot</em></li>
+          </ul>
+        </header>
+
+        <h2>Mathing</h2>
+        <p>
+          <em
+            >// We find the change in distance by getting the currentDistance -
+            previousDistance</em
+          >
+        </p>
+        <p>currentX = OdomPodX.position(turns) * wheelCircumference</p>
+        <p>currentY = OdomPodY.position(turns) * wheelCircumference</p>
+        <p>deltaX = currentX - prevX</p>
+        <p>deltaY = currentY - prevY</p>
+        <p>prevX = currentX</p>
+        <p>prevY = currentY</p>
+
+        <p>
+          <em
+            >// We find the change in heading by gettign the currentHeading -
+            previousHeading</em
+          >
+        </p>
+        <p>
+          <em
+            >// And then calculate the midpoint using previousHeading +
+            (changeInHeading / 2)</em
+          >
+        </p>
+
+        <p>Theta = InertialSensor.rotation(degrees) * (M_PI / 180)</p>
+        <p>deltaTheta = Theta - prevTheta</p>
+        <p>thetaMidpoint = prevTheta + (deltaTheta / 2)</p>
+        <p>prevTheta = Theta</p>
+
+        <p>
+          <em
+            >// Checks if the bot is moving straight or not, (1e-6 is a small
+            threshold, or you can just use |deltaTheta| == 0)</em
+          >
+        </p>
+        <p>if (|deltaTheta| < 1e-6):</p>
+        <p>
+          <em
+            >// if it is moving straight, we set the local change to the change
+            in the wheels</em
+          >
+        </p>
+        <p>deltaXLocal = deltaX</p>
+        <p>deltaYLocal = deltaY</p>
+        <p>else:</p>
+
+        <p>
+          <en
+            >// If the bot is not moving straight we calculate the position
+            using the following formula:</en
+          >
+        </p>
+
+        <p>
+          deltaXLocal = 2 * sin(deltaTheta / 2) * (deltaX / deltaTheta + sX)
+        </p>
+        <p>
+          deltaYLocal = 2 * sin(deltaTheta / 2) * (deltaY / deltaTheta - sY)
+        </p>
+        <p>
+          --------------------------------------------------------------------------------------
+        </p>
+
+        <p><em>// Calculates the global change</em></p>
+        <p>
+          deltaXGlobal = (deltaXLocal * cos(thetaMidpoint)) - (deltaYLocal *
+          sin(thetaMidpoint))
+        </p>
+        <p>
+          deltaXGlobal = (deltaXLocal * sin(thetaMidpoint)) + (deltaYLocal *
+          cos(thetaMidpoint))
+        </p>
+
+        <p>
+          <em>// Aplying the global position change to the global position</em>
+        </p>
+        <p>X += deltaXGlobal</p>
+        <p>Y += deltaYGlobal</p>
+
+        <p>
+          <em
+            >// Wait for 10 milseconds so that the previous variables would
+            update correctly</em
+          >
+        </p>
+
+        <p>wait(10 miliseconds)</p>
+
+        <p>
+          --------------------------------------------------------------------------------------
+        </p>
+
+        <h2>Conclusion</h2>
+        <p>
+          so that's how you do odometry! using 2 tracking wheels and an inertial
+          sensor
+        </p>
+        <p>
+          this method can also be applied to not just vex but first competitions
+          as well!
+        </p>
+        <img
+          class="centeredImage"
+          src="https://news.mst.edu/files/2020/02/FIRSTsubmitted.jpg"
+          ,
+          alt="image"
+          width="512"
+        />
+        <p class="conclusion">
+          P.S i made this article for HTML And CSS Practice ;)
+        </p>
+      </article>
+    </div>
+    <div class="blur-top"></div>
+  </body>
+</html>
